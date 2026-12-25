@@ -186,7 +186,13 @@
   }
 
   .ken-burns {
-    animation: ken-burns 9s ease-out forwards;
+    animation: none;
+  }
+
+  @media (min-width: 640px) {
+    .ken-burns {
+      animation: ken-burns 9s ease-out forwards;
+    }
   }
 
   @keyframes ken-burns {
@@ -283,11 +289,16 @@
   }
 
   .glass-light {
-    @apply border border-white/75 bg-white/65 shadow-[0_8px_32px_-16px_rgba(24,24,23,0.16)] backdrop-blur-xl;
+    @apply border border-white/80 bg-white/90 shadow-[0_8px_32px_-16px_rgba(24,24,23,0.16)] sm:bg-white/70 sm:backdrop-blur-md;
   }
 
   .glass-dark {
-    @apply border border-white/[0.12] bg-white/[0.06] shadow-[0_18px_48px_-24px_rgba(0,0,0,0.65)] backdrop-blur-xl;
+    @apply border border-white/[0.14] bg-white/[0.08] shadow-[0_18px_48px_-24px_rgba(0,0,0,0.65)] sm:bg-white/[0.06] sm:backdrop-blur-md;
+  }
+
+  .perf-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 560px;
   }
 
   .dot-grid {

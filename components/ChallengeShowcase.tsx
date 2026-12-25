@@ -86,10 +86,10 @@ export default function ChallengeShowcase({
           return (
             <article
               key={c.id}
-              className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border backdrop-blur-xl transition-all duration-300 ${
+              className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-300 sm:backdrop-blur-md ${
                 isSolved
-                  ? "border-white/[0.14] bg-white/[0.06] shadow-[0_18px_48px_-24px_rgba(0,0,0,0.65)] hover:-translate-y-1 hover:border-accent/40 hover:bg-white/[0.09]"
-                  : "border-brand/35 bg-brand/[0.09] shadow-[0_18px_48px_-24px_rgba(235,101,52,0.3)]"
+                  ? "border-white/[0.14] bg-white/[0.08] shadow-[0_18px_48px_-24px_rgba(0,0,0,0.65)] hover:-translate-y-1 hover:border-accent/40 hover:bg-white/[0.1] sm:bg-white/[0.06]"
+                  : "border-brand/35 bg-brand/[0.11] shadow-[0_18px_48px_-24px_rgba(235,101,52,0.3)] sm:bg-brand/[0.09]"
               }`}
             >
               {/* Scenario photo header */}

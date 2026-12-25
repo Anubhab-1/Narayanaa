@@ -81,9 +81,9 @@ export default function WorkFilter({
         {visible.map((c, idx) => (
           <article
             key={c.id}
-            className={`group relative flex flex-col overflow-hidden rounded-[24px] border backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 ${
+            className={`group relative flex flex-col overflow-hidden rounded-[24px] border transition-all duration-300 hover:-translate-y-1 sm:backdrop-blur-md ${
               dark
-                ? "border-white/[0.12] bg-white/[0.06] shadow-[0_18px_48px_-24px_rgba(0,0,0,0.65)] hover:border-accent/40 hover:bg-white/[0.09]"
+                ? "border-white/[0.14] bg-white/[0.08] shadow-[0_18px_48px_-24px_rgba(0,0,0,0.65)] hover:border-accent/40 hover:bg-white/[0.1] sm:bg-white/[0.06]"
                 : "border-line bg-white shadow-card hover:border-brand-dark/30 hover:shadow-lift"
             }`}
           >

@@ -29,8 +29,8 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [desktopMenu, setDesktopMenu] = useState<"solutions" | "about" | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -38,15 +38,27 @@ export default function Header() {
   }, [pathname]);
 
   useEffect(() => {
+    let rafId = 0;
     const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 48);
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0);
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const y = window.scrollY;
+        const nextScrolled = y > 48;
+        setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const p = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+        if (progressBarRef.current) {
+          progressBarRef.current.style.transform = `scaleX(${p})`;
+        }
+      });
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -328,8 +340,9 @@ export default function Header() {
           aria-hidden="true"
         >
           <div
-            className="h-full origin-left bg-gradient-to-r from-brand via-accent to-brand-dark transition-transform duration-75"
-            style={{ transform: `scaleX(${progress})` }}
+            ref={progressBarRef}
+            className="h-full origin-left bg-gradient-to-r from-brand via-accent to-brand-dark"
+            style={{ transform: "scaleX(0)" }}
           />
         </div>
       </div>

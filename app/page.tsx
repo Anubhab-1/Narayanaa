@@ -48,11 +48,11 @@ export default function HomePage() {
           aria-hidden="true"
         />
         <div
-          className="animate-pulse-glow pointer-events-none absolute -left-40 top-6 h-[440px] w-[440px] rounded-full bg-brand/12 blur-3xl"
+          className="animate-pulse-glow pointer-events-none absolute -left-40 top-6 hidden h-[440px] w-[440px] rounded-full bg-brand/12 blur-3xl sm:block"
           aria-hidden="true"
         />
         <div
-          className="animate-pulse-glow pointer-events-none absolute -right-24 bottom-0 h-[360px] w-[360px] rounded-full bg-accent/18 blur-3xl"
+          className="animate-pulse-glow pointer-events-none absolute -right-24 bottom-0 hidden h-[360px] w-[360px] rounded-full bg-accent/18 blur-3xl sm:block"
           style={{ animationDelay: "3s" }}
           aria-hidden="true"
         />
@@ -211,17 +211,17 @@ export default function HomePage() {
       </section>
 
       {/* 3. Problem & resolution — Obsidian dark glass band */}
-      <section className="surface-obsidian relative overflow-hidden border-y border-white/10 py-14 text-canvas sm:py-16 lg:py-20">
+      <section className="surface-obsidian perf-section relative overflow-hidden border-y border-white/10 py-14 text-canvas sm:py-16 lg:py-20">
         <div
           className="grid-lines-light pointer-events-none absolute inset-0 opacity-45"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-brand/20 blur-3xl"
+          className="pointer-events-none absolute -left-32 top-10 hidden h-80 w-80 rounded-full bg-brand/20 blur-3xl sm:block"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -right-28 bottom-10 h-80 w-80 rounded-full bg-accent/15 blur-3xl"
+          className="pointer-events-none absolute -right-28 bottom-10 hidden h-80 w-80 rounded-full bg-accent/15 blur-3xl sm:block"
           aria-hidden="true"
         />
         <div className="shell relative">
@@ -251,7 +251,7 @@ export default function HomePage() {
       {/* 4. Solutions architecture — Clean warm stone editorial band */}
       <section
         id="solutions"
-        className="solutions-stage-bg relative scroll-mt-28 border-y border-[#E2DDD2] py-14 text-ink sm:py-16 lg:py-20"
+        className="solutions-stage-bg perf-section relative scroll-mt-28 border-y border-[#E2DDD2] py-14 text-ink sm:py-16 lg:py-20"
       >
         <div className="shell relative">
           <Reveal>
@@ -285,7 +285,7 @@ export default function HomePage() {
       </section>
 
       {/* 5. How we work — Mineral slate-mist band with subtle dot grid */}
-      <section className="surface-mineral relative overflow-hidden py-14 sm:py-16 lg:py-20">
+      <section className="surface-mineral perf-section relative overflow-hidden py-14 sm:py-16 lg:py-20">
         <div
           className="dot-grid pointer-events-none absolute inset-0 opacity-60"
           aria-hidden="true"
@@ -312,7 +312,7 @@ export default function HomePage() {
       </section>
 
       {/* 6. Industries preview — Soft sage-linen band with frosted glass cards */}
-      <section className="surface-sage relative overflow-hidden border-y border-ink/[0.08] py-14 sm:py-16 lg:py-20">
+      <section className="surface-sage perf-section relative overflow-hidden border-y border-ink/[0.08] py-14 sm:py-16 lg:py-20">
         <div className="shell relative">
           <Reveal>
             <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
@@ -402,13 +402,13 @@ export default function HomePage() {
       </section>
 
       {/* 7. Proof of work preview — Dark obsidian museum gallery band */}
-      <section className="surface-obsidian relative overflow-hidden border-y border-white/10 py-14 text-canvas sm:py-16 lg:py-20">
+      <section className="surface-obsidian perf-section relative overflow-hidden border-y border-white/10 py-14 text-canvas sm:py-16 lg:py-20">
         <div
           className="grid-lines-light pointer-events-none absolute inset-0 opacity-35"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -right-24 top-12 h-80 w-80 rounded-full bg-accent/15 blur-3xl"
+          className="pointer-events-none absolute -right-24 top-12 hidden h-80 w-80 rounded-full bg-accent/15 blur-3xl sm:block"
           aria-hidden="true"
         />
         <div className="shell relative">
@@ -446,7 +446,7 @@ export default function HomePage() {
       </section>
 
       {/* 8. About teaser — Warm parchment aurora with frosted commitment cards */}
-      <section className="surface-parchment relative overflow-hidden border-b border-ink/[0.08] py-14 sm:py-16 lg:py-20">
+      <section className="surface-parchment perf-section relative overflow-hidden border-b border-ink/[0.08] py-14 sm:py-16 lg:py-20">
         <div className="shell grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           <Reveal className="lg:col-span-5">
             <p className="eyebrow">About Narayanaa Enterprise</p>
@@ -540,7 +540,7 @@ export default function HomePage() {
       </section>
 
       {/* 9. FAQ — Warm champagne tint with frosted accordion */}
-      <section className="surface-champagne py-14 sm:py-16 lg:py-20">
+      <section className="surface-champagne perf-section py-14 sm:py-16 lg:py-20">
         <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             <Reveal>

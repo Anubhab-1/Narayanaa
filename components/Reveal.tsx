@@ -25,13 +25,6 @@ export default function Reveal({
     const el = ref.current;
     if (!el) return;
 
-    // Immediately reveal elements already within or above the viewport on mount
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 120) {
-      el.classList.add("is-visible");
-      return;
-    }
-
     if (typeof IntersectionObserver === "undefined") {
       el.classList.add("is-visible");
       return;
@@ -39,32 +32,18 @@ export default function Reveal({
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
+        for (const entry of entries) {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
             observer.unobserve(entry.target);
           }
-        });
+        }
       },
-      { rootMargin: "120px 0px 0px 0px", threshold: 0.01 }
+      { rootMargin: "140px 0px 140px 0px", threshold: 0.01 }
     );
 
     observer.observe(el);
-
-    // Safety fallback: never leave elements permanently stuck invisible after fast scroll
-    const handleScroll = () => {
-      if (el.getBoundingClientRect().top < window.innerHeight + 160) {
-        el.classList.add("is-visible");
-        observer.unobserve(el);
-        window.removeEventListener("scroll", handleScroll);
-      }
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => observer.disconnect();
   }, [immediate]);
 
   return (

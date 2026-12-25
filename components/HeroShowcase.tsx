@@ -100,7 +100,7 @@ export default function HeroShowcase() {
         <span className="text-muted">Verified</span>
       </div>
 
-      <div className="grid gap-3 rounded-[28px] border border-white/80 bg-white/70 p-3 shadow-[0_24px_60px_-24px_rgba(24,24,23,0.25)] backdrop-blur-xl sm:p-3.5">
+      <div className="grid gap-3 rounded-[28px] border border-white/80 bg-white/90 p-3 shadow-[0_24px_60px_-24px_rgba(24,24,23,0.25)] sm:bg-white/75 sm:backdrop-blur-md sm:p-3.5">
         {/* Crossfade photo stage */}
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-ink">
           {slides.map((slide, i) => {

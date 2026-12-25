@@ -25,11 +25,11 @@ export default function CTASection({
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand/25 blur-3xl"
+            className="pointer-events-none absolute -right-24 -top-24 hidden h-72 w-72 rounded-full bg-brand/25 blur-3xl sm:block"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-accent/20 blur-3xl"
+            className="pointer-events-none absolute -bottom-24 -left-24 hidden h-72 w-72 rounded-full bg-accent/20 blur-3xl sm:block"
             aria-hidden="true"
           />
 
