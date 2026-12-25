@@ -36,7 +36,7 @@ export default function ChallengeShowcase({
         <div
           role="tablist"
           aria-label="Compare vendor chaos versus Narayanaa Enterprise"
-          className="inline-flex rounded-full border border-line bg-white p-1 shadow-sm"
+          className="inline-flex rounded-full border border-white/15 bg-white/[0.06] p-1 shadow-sm backdrop-blur-xl"
         >
           {[
             { key: "chaos", label: "5 Separate Vendors" },
@@ -53,16 +53,16 @@ export default function ChallengeShowcase({
                 className={`inline-flex min-h-[40px] items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold transition duration-200 sm:text-sm ${
                   active
                     ? tab.key === "solved"
-                      ? "bg-ink text-canvas shadow-sm"
-                      : "bg-brand-soft text-brand-dark shadow-sm"
-                    : "text-muted hover:text-ink"
+                      ? "bg-canvas text-ink shadow-sm"
+                      : "bg-brand text-white shadow-sm"
+                    : "text-canvas/70 hover:text-canvas"
                 }`}
               >
                 {tab.key === "chaos" ? (
                   <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
                 ) : (
                   <CheckCircle2
-                    className={`h-3.5 w-3.5 ${active ? "text-accent" : ""}`}
+                    className={`h-3.5 w-3.5 ${active ? "text-brand-dark" : ""}`}
                     aria-hidden="true"
                   />
                 )}
@@ -72,8 +72,8 @@ export default function ChallengeShowcase({
           })}
         </div>
 
-        <p className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-          <Clock className="h-3.5 w-3.5 text-brand-dark" aria-hidden="true" />
+        <p className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-canvas/65">
+          <Clock className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
           3 real-world crunch scenarios
         </p>
       </div>
@@ -86,10 +86,10 @@ export default function ChallengeShowcase({
           return (
             <article
               key={c.id}
-              className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-300 ${
+              className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border backdrop-blur-xl transition-all duration-300 ${
                 isSolved
-                  ? "border-line bg-white shadow-card hover:-translate-y-1 hover:border-brand-dark/35 hover:shadow-lift"
-                  : "border-brand-dark/25 bg-[#FDF7F4] shadow-sm"
+                  ? "border-white/[0.14] bg-white/[0.06] shadow-[0_18px_48px_-24px_rgba(0,0,0,0.65)] hover:-translate-y-1 hover:border-accent/40 hover:bg-white/[0.09]"
+                  : "border-brand/35 bg-brand/[0.09] shadow-[0_18px_48px_-24px_rgba(235,101,52,0.3)]"
               }`}
             >
               {/* Scenario photo header */}
@@ -130,17 +130,17 @@ export default function ChallengeShowcase({
               </div>
 
               <div className="flex flex-1 flex-col p-5 sm:p-6">
-              <h3 className="text-lg font-extrabold leading-snug text-ink">{c.title}</h3>
+              <h3 className="text-lg font-extrabold leading-snug text-canvas">{c.title}</h3>
 
               {/* Problem block */}
               <div
                 className={`mt-4 rounded-xl border p-3.5 text-sm leading-relaxed transition-all duration-300 ${
                   isSolved
-                    ? "border-line/70 bg-canvas/80 text-muted/85"
-                    : "border-brand-dark/30 bg-white text-ink shadow-sm"
+                    ? "border-white/10 bg-white/[0.04] text-canvas/65"
+                    : "border-brand/40 bg-white/[0.1] text-canvas shadow-sm"
                 }`}
               >
-                <p className="mb-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
+                <p className="mb-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-canvas/55">
                   Without us
                 </p>
                 {c.breakdown}
@@ -150,13 +150,13 @@ export default function ChallengeShowcase({
               <div
                 className={`mt-3 flex-1 rounded-xl border-l-[3px] p-4 transition-all duration-300 ${
                   isSolved
-                    ? "border-brand bg-ink text-canvas shadow-sm"
-                    : "border-ink/15 bg-canvas text-muted opacity-65"
+                    ? "border-accent bg-white/[0.09] text-canvas shadow-sm"
+                    : "border-white/15 bg-white/[0.03] text-canvas/50"
                 }`}
               >
                 <p
                   className={`font-mono text-[10px] font-bold uppercase tracking-[0.14em] ${
-                    isSolved ? "text-accent" : "text-muted"
+                    isSolved ? "text-accent" : "text-canvas/45"
                   }`}
                 >
                   With Narayanaa
@@ -171,8 +171,8 @@ export default function ChallengeShowcase({
         })}
       </div>
 
-      {/* Editorial dark resolution banner */}
-      <div className="relative mt-6 overflow-hidden rounded-[28px] bg-ink p-7 text-canvas shadow-lift sm:p-10">
+      {/* Frosted dark resolution banner */}
+      <div className="glass-dark relative mt-6 overflow-hidden rounded-[28px] p-7 text-canvas sm:p-10">
         <div
           className="grid-lines-light pointer-events-none absolute inset-0 opacity-60"
           aria-hidden="true"

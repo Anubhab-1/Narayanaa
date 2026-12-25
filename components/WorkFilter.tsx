@@ -18,7 +18,13 @@ type CaseStudy = {
 
 const filters = ["All", "Branding", "Printing", "Procurement", "Events"] as const;
 
-export default function WorkFilter({ cases }: { cases: CaseStudy[] }) {
+export default function WorkFilter({
+  cases,
+  dark = false,
+}: {
+  cases: CaseStudy[];
+  dark?: boolean;
+}) {
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
 
   const visible = cases.filter((c) => filter === "All" || c.tags.includes(filter));
@@ -34,16 +40,21 @@ export default function WorkFilter({ cases }: { cases: CaseStudy[] }) {
           {filters.map((f) => {
             const count =
               f === "All" ? cases.length : cases.filter((c) => c.tags.includes(f)).length;
+            const active = filter === f;
             return (
               <button
                 key={f}
                 type="button"
-                aria-pressed={filter === f}
+                aria-pressed={active}
                 onClick={() => setFilter(f)}
-                className={`min-h-[42px] rounded-full border px-4 py-1.5 text-sm font-semibold transition duration-200 ${
-                  filter === f
-                    ? "border-ink bg-ink text-canvas shadow-sm"
-                    : "border-line bg-white text-muted hover:border-ink/30 hover:text-ink"
+                className={`min-h-[42px] rounded-full border px-4 py-1.5 text-sm font-semibold backdrop-blur-md transition duration-200 ${
+                  dark
+                    ? active
+                      ? "border-accent bg-accent text-ink shadow-sm"
+                      : "border-white/15 bg-white/[0.06] text-canvas/80 hover:border-white/35 hover:text-canvas"
+                    : active
+                      ? "border-ink bg-ink text-canvas shadow-sm"
+                      : "border-line bg-white text-muted hover:border-ink/30 hover:text-ink"
                 }`}
               >
                 {f}
@@ -53,8 +64,15 @@ export default function WorkFilter({ cases }: { cases: CaseStudy[] }) {
           })}
         </div>
 
-        <p className="inline-flex items-center gap-2 text-xs text-muted">
-          <Info className="h-3.5 w-3.5 shrink-0 text-brand-dark" aria-hidden="true" />
+        <p
+          className={`inline-flex items-center gap-2 text-xs ${
+            dark ? "text-canvas/65" : "text-muted"
+          }`}
+        >
+          <Info
+            className={`h-3.5 w-3.5 shrink-0 ${dark ? "text-accent" : "text-brand-dark"}`}
+            aria-hidden="true"
+          />
           <span>Client logos &amp; metrics added only after written sign-off.</span>
         </p>
       </div>
@@ -63,7 +81,11 @@ export default function WorkFilter({ cases }: { cases: CaseStudy[] }) {
         {visible.map((c, idx) => (
           <article
             key={c.id}
-            className="group relative flex flex-col overflow-hidden rounded-[24px] border border-line bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand-dark/30 hover:shadow-lift"
+            className={`group relative flex flex-col overflow-hidden rounded-[24px] border backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 ${
+              dark
+                ? "border-white/[0.12] bg-white/[0.06] shadow-[0_18px_48px_-24px_rgba(0,0,0,0.65)] hover:border-accent/40 hover:bg-white/[0.09]"
+                : "border-line bg-white shadow-card hover:border-brand-dark/30 hover:shadow-lift"
+            }`}
           >
             {c.image && (
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink">
@@ -100,22 +122,42 @@ export default function WorkFilter({ cases }: { cases: CaseStudy[] }) {
             )}
 
             <div className="flex flex-1 flex-col p-5 sm:p-6">
-              <h3 className="text-xl font-extrabold leading-snug tracking-[-0.015em] text-ink transition-colors group-hover:text-brand-dark">
+              <h3
+                className={`text-xl font-extrabold leading-snug tracking-[-0.015em] transition-colors ${
+                  dark
+                    ? "text-canvas group-hover:text-accent"
+                    : "text-ink group-hover:text-brand-dark"
+                }`}
+              >
                 {c.title}
               </h3>
 
-              <dl className="mt-4 grid flex-1 gap-4 border-t border-line pt-4 text-sm sm:grid-cols-2">
+              <dl
+                className={`mt-4 grid flex-1 gap-4 border-t pt-4 text-sm sm:grid-cols-2 ${
+                  dark ? "border-white/10" : "border-line"
+                }`}
+              >
                 <div>
-                  <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
+                  <dt
+                    className={`font-mono text-[10px] font-bold uppercase tracking-[0.14em] ${
+                      dark ? "text-canvas/55" : "text-muted"
+                    }`}
+                  >
                     Challenge
                   </dt>
-                  <dd className="mt-1.5 leading-relaxed text-ink/80">{c.challenge}</dd>
+                  <dd className={`mt-1.5 leading-relaxed ${dark ? "text-canvas/75" : "text-ink/80"}`}>
+                    {c.challenge}
+                  </dd>
                 </div>
-                <div className="sm:border-l sm:border-line sm:pl-4">
-                  <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-brand-dark">
+                <div className={`sm:border-l sm:pl-4 ${dark ? "sm:border-white/10" : "sm:border-line"}`}>
+                  <dt
+                    className={`font-mono text-[10px] font-bold uppercase tracking-[0.14em] ${
+                      dark ? "text-accent" : "text-brand-dark"
+                    }`}
+                  >
                     Delivered
                   </dt>
-                  <dd className="mt-1.5 font-medium leading-relaxed text-ink">
+                  <dd className={`mt-1.5 font-medium leading-relaxed ${dark ? "text-canvas" : "text-ink"}`}>
                     {c.solution}
                   </dd>
                 </div>
@@ -123,11 +165,17 @@ export default function WorkFilter({ cases }: { cases: CaseStudy[] }) {
 
               <Link
                 href="/contact"
-                className="mt-5 flex items-center justify-between border-t border-line pt-4 text-xs font-bold text-ink transition group-hover:text-brand-dark"
+                className={`mt-5 flex items-center justify-between border-t pt-4 text-xs font-bold transition ${
+                  dark
+                    ? "border-white/10 text-canvas group-hover:text-accent"
+                    : "border-line text-ink group-hover:text-brand-dark"
+                }`}
               >
                 <span>Request a similar brief</span>
                 <ArrowUpRight
-                  className="h-4 w-4 text-brand-dark transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className={`h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                    dark ? "text-accent" : "text-brand-dark"
+                  }`}
                   aria-hidden="true"
                 />
               </Link>

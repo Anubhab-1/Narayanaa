@@ -95,13 +95,13 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      <section id="verticals" className="scroll-mt-28 py-12 sm:py-14 lg:py-16">
+      <section id="verticals" className="surface-champagne scroll-mt-28 py-12 sm:py-14 lg:py-16">
         <div className="shell space-y-8">
           {solutions.map((s, i) => (
             <Reveal key={s.slug}>
               <article
                 id={`vertical-${s.slug}`}
-                className="group scroll-mt-28 grid gap-8 rounded-[28px] border border-[#E3E6E7] bg-white p-6 shadow-card transition-all duration-300 hover:border-ink/20 hover:shadow-lift sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10"
+                className="glass-light group scroll-mt-28 grid gap-8 rounded-[28px] p-6 transition-all duration-300 hover:border-brand-dark/25 hover:bg-white/85 hover:shadow-lift sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-10"
               >
                 <div className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-2" : ""}`}>
                   <SolutionVisual variant={s.visual} title={s.name} />
@@ -149,8 +149,9 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      <section className="border-t border-line bg-[#F6F7F7] py-12 sm:py-14 lg:py-16">
-        <div className="shell">
+      <section className="surface-mineral relative overflow-hidden border-t border-ink/[0.08] py-12 sm:py-14 lg:py-16">
+        <div className="dot-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+        <div className="shell relative">
           <Reveal>
             <p className="eyebrow">One Workflow, Every Vertical</p>
             <h2 className="mt-3 max-w-3xl font-grotesk text-3xl font-bold leading-[1.08] tracking-[-0.025em] text-ink sm:text-4xl">

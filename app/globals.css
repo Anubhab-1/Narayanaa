@@ -234,9 +234,65 @@
 
   .solutions-stage-bg {
     background:
-      radial-gradient(ellipse 60% 55% at 8% 12%, rgba(235, 101, 52, 0.11) 0%, transparent 65%),
-      radial-gradient(ellipse 55% 50% at 92% 88%, rgba(227, 178, 60, 0.16) 0%, transparent 65%),
-      linear-gradient(135deg, #fbf7f2 0%, #f4efe6 52%, #f9f3e8 100%);
+      radial-gradient(ellipse 65% 60% at 8% 12%, rgba(235, 101, 52, 0.16) 0%, transparent 62%),
+      radial-gradient(ellipse 55% 55% at 92% 88%, rgba(227, 178, 60, 0.22) 0%, transparent 62%),
+      radial-gradient(ellipse 40% 40% at 55% 45%, rgba(255, 255, 255, 0.55) 0%, transparent 70%),
+      linear-gradient(135deg, #fbf4eb 0%, #f1e8da 52%, #f9efe0 100%);
+  }
+
+  .surface-hero {
+    background:
+      radial-gradient(ellipse 60% 55% at 12% 18%, rgba(235, 101, 52, 0.14) 0%, transparent 62%),
+      radial-gradient(ellipse 55% 55% at 88% 12%, rgba(227, 178, 60, 0.2) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 45% at 75% 88%, rgba(31, 78, 110, 0.08) 0%, transparent 60%),
+      linear-gradient(160deg, #fcf8f2 0%, #f8f2e8 50%, #f4eee4 100%);
+  }
+
+  .surface-champagne {
+    background:
+      radial-gradient(ellipse 55% 65% at 90% 20%, rgba(227, 178, 60, 0.16) 0%, transparent 65%),
+      linear-gradient(180deg, #f3ede2 0%, #faf6ef 100%);
+  }
+
+  .surface-obsidian {
+    background:
+      radial-gradient(ellipse 55% 55% at 15% 15%, rgba(235, 101, 52, 0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 85% 82%, rgba(227, 178, 60, 0.14) 0%, transparent 60%),
+      linear-gradient(155deg, #121211 0%, #1a1816 55%, #131312 100%);
+  }
+
+  .surface-mineral {
+    background:
+      radial-gradient(ellipse 55% 60% at 10% 85%, rgba(31, 78, 110, 0.11) 0%, transparent 62%),
+      radial-gradient(ellipse 50% 55% at 92% 14%, rgba(227, 178, 60, 0.14) 0%, transparent 62%),
+      linear-gradient(165deg, #eef3f4 0%, #f6f9fa 52%, #f1f4f1 100%);
+  }
+
+  .surface-sage {
+    background:
+      radial-gradient(ellipse 55% 60% at 88% 15%, rgba(76, 100, 73, 0.14) 0%, transparent 62%),
+      radial-gradient(ellipse 50% 55% at 12% 88%, rgba(227, 178, 60, 0.15) 0%, transparent 62%),
+      linear-gradient(160deg, #eef3ec 0%, #f6f8f4 55%, #f4efe4 100%);
+  }
+
+  .surface-parchment {
+    background:
+      radial-gradient(ellipse 60% 60% at 18% 15%, rgba(235, 101, 52, 0.12) 0%, transparent 62%),
+      radial-gradient(ellipse 55% 55% at 86% 85%, rgba(227, 178, 60, 0.18) 0%, transparent 62%),
+      linear-gradient(145deg, #f7efe4 0%, #fcf8f1 52%, #f3e9d8 100%);
+  }
+
+  .glass-light {
+    @apply border border-white/75 bg-white/65 shadow-[0_8px_32px_-16px_rgba(24,24,23,0.16)] backdrop-blur-xl;
+  }
+
+  .glass-dark {
+    @apply border border-white/[0.12] bg-white/[0.06] shadow-[0_18px_48px_-24px_rgba(0,0,0,0.65)] backdrop-blur-xl;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(rgba(24, 24, 23, 0.09) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 
   .marquee-mask {

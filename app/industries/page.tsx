@@ -69,7 +69,7 @@ export default function IndustriesPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-14 lg:py-16">
+      <section className="surface-sage py-12 sm:py-14 lg:py-16">
         <div className="shell">
           <Reveal>
             <p className="max-w-3xl border-l-[3px] border-[#4C6449] pl-5 font-fraunces text-2xl italic leading-snug text-ink sm:text-[1.75rem]">
@@ -88,7 +88,7 @@ export default function IndustriesPage() {
                 <Reveal key={ind.slug} delay={(i % 3) * 65} className="h-full">
                   <article
                     id={`sector-${ind.slug}`}
-                    className="group relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-2xl border border-[#E1E5DC] bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[#4C6449]/40 hover:shadow-lift"
+                    className="glass-light group relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-[#4C6449]/45 hover:bg-white/90 hover:shadow-lift"
                   >
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink">
                       <Image
@@ -139,16 +139,17 @@ export default function IndustriesPage() {
         </div>
       </section>
 
-      <section className="border-y border-[#E1E5DC] bg-[#F4F6F1] py-10 sm:py-12">
-        <div className="shell">
-          <h2 className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#4C6449]">
+      <section className="surface-obsidian relative overflow-hidden border-y border-white/10 py-10 text-canvas sm:py-12">
+        <div className="grid-lines-light pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
+        <div className="shell relative">
+          <h2 className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-accent">
             Enterprise value highlights
           </h2>
           <ul className="mt-4 flex flex-wrap gap-2.5">
             {valueHighlights.map((v) => (
               <li
                 key={v}
-                className="rounded-full border border-[#D4DCCE] bg-white px-4 py-2 text-sm font-semibold text-ink"
+                className="rounded-full border border-white/15 bg-white/[0.08] px-4 py-2 text-sm font-semibold text-canvas backdrop-blur-md"
               >
                 {v}
               </li>
@@ -157,7 +158,7 @@ export default function IndustriesPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-14 lg:py-16">
+      <section className="surface-parchment py-12 sm:py-14 lg:py-16">
         <div className="shell">
           <Reveal>
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#4C6449]">
@@ -171,7 +172,7 @@ export default function IndustriesPage() {
               most common pairings.
             </p>
           </Reveal>
-          <div className="mt-8 overflow-hidden rounded-2xl border border-[#DCE1D7] bg-white shadow-card">
+          <div className="glass-light mt-8 overflow-hidden rounded-2xl">
             <div className="hidden grid-cols-12 gap-4 border-b border-[#E1E5DC] bg-[#F4F6F1] px-6 py-3 font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#4C6449] md:grid">
               <span className="col-span-4">Sector</span>
               <span className="col-span-4">Primary need</span>

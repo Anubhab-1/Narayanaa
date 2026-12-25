@@ -116,7 +116,7 @@ export default async function ContactPage({ searchParams }: Props) {
         </div>
       </section>
 
-      <section id="rfq-section" className="scroll-mt-24 py-10 sm:py-12 lg:py-14">
+      <section id="rfq-section" className="surface-champagne scroll-mt-24 py-10 sm:py-12 lg:py-14">
         <div className="shell grid gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-8">
             <Reveal>
@@ -217,7 +217,7 @@ export default async function ContactPage({ searchParams }: Props) {
                   </div>
                 </div>
 
-                <div className="rounded-[28px] border border-[#EFE0D6] bg-white p-6 shadow-card">
+                <div className="glass-light rounded-[28px] p-6">
                   <div className="flex items-center gap-2.5">
                     <ShieldCheck className="h-5 w-5 text-brand-dark" aria-hidden="true" />
                     <h2 className="text-sm font-extrabold text-ink">Billing &amp; verification</h2>
@@ -251,8 +251,9 @@ export default async function ContactPage({ searchParams }: Props) {
         </div>
       </section>
 
-      <section className="border-t border-line bg-white/70 py-12 sm:py-14">
-        <div className="shell">
+      <section className="surface-mineral relative overflow-hidden border-t border-ink/[0.08] py-12 sm:py-14">
+        <div className="dot-grid pointer-events-none absolute inset-0 opacity-55" aria-hidden="true" />
+        <div className="shell relative">
           <Reveal>
             <p className="eyebrow">Before You Submit</p>
             <h2 className="mt-2.5 text-3xl font-extrabold tracking-[-0.02em] text-ink">

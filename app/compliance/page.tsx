@@ -58,8 +58,9 @@ export default function CompliancePage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-14 lg:py-16">
-        <div className="shell grid gap-6 lg:grid-cols-12 lg:gap-8">
+      <section className="surface-mineral relative overflow-hidden py-12 sm:py-14 lg:py-16">
+        <div className="dot-grid pointer-events-none absolute inset-0 opacity-55" aria-hidden="true" />
+        <div className="shell relative grid gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Deep forest-obsidian Vault Credential Card with one-click Copy GSTIN */}
           <Reveal className="lg:col-span-5">
             <div
@@ -142,7 +143,7 @@ export default function CompliancePage() {
             <div className="mt-7 grid gap-4 sm:grid-cols-2">
               {documents.map((d, i) => (
                 <Reveal key={d.title} delay={i * 65} className="h-full">
-                  <article className="group h-full rounded-2xl border border-[#DCE4E0] bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-emerald-700/35 hover:shadow-lift">
+                  <article className="glass-light group h-full rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-700/35 hover:bg-white/90 hover:shadow-lift">
                     <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800 transition-colors group-hover:bg-emerald-900 group-hover:text-accent">
                       <d.icon className="h-5 w-5" aria-hidden="true" />
                     </span>
@@ -173,13 +174,13 @@ export default function CompliancePage() {
         </div>
       </section>
 
-      <section className="border-t border-[#DCE4E0] bg-[#F5F9F7] py-12 sm:py-14">
+      <section className="surface-sage border-t border-ink/[0.08] py-12 sm:py-14">
         <div className="shell">
           <h2 className="font-fraunces text-2xl font-semibold text-ink sm:text-3xl">
             Policies supporting your procurement review
           </h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <Link href="/privacy-policy" className="card card-hover group flex items-center justify-between gap-4 border-[#DCE4E0]">
+            <Link href="/privacy-policy" className="glass-light group flex items-center justify-between gap-4 rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:bg-white/90 hover:shadow-lift">
               <span>
                 <span className="block font-fraunces text-base font-semibold text-ink">Privacy Policy</span>
                 <span className="mt-1 block text-sm text-muted">
@@ -188,7 +189,7 @@ export default function CompliancePage() {
               </span>
               <ArrowUpRight className="h-5 w-5 shrink-0 text-emerald-800 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
             </Link>
-            <Link href="/terms-of-service" className="card card-hover group flex items-center justify-between gap-4 border-[#DCE4E0]">
+            <Link href="/terms-of-service" className="glass-light group flex items-center justify-between gap-4 rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:bg-white/90 hover:shadow-lift">
               <span>
                 <span className="block font-fraunces text-base font-semibold text-ink">Terms of Service</span>
                 <span className="mt-1 block text-sm text-muted">

@@ -10,5 +10,9 @@ export const metadata: Metadata = {
 };
 
 export default function AdminPage() {
-  return <AdminInbox />;
+  return (
+    <section className="surface-champagne min-h-[75vh]">
+      <AdminInbox />
+    </section>
+  );
 }

@@ -261,7 +261,7 @@ export default async function SolutionPage({ params }: Params) {
       </section>
 
       {/* Quote + buyer personas */}
-      <section className="py-12 sm:py-14 lg:py-16">
+      <section className="surface-champagne py-12 sm:py-14 lg:py-16">
         <div className="shell grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
           <Reveal className="lg:col-span-7">
             <Quote className={`h-8 w-8 ${theme.accentText} opacity-60`} aria-hidden="true" />
@@ -276,9 +276,7 @@ export default async function SolutionPage({ params }: Params) {
           </Reveal>
 
           <Reveal delay={90} className="lg:col-span-5">
-            <div
-              className={`rounded-[24px] border ${theme.accentBorder} bg-white p-6 shadow-card`}
-            >
+            <div className="glass-light rounded-[24px] p-6">
               <h2
                 className={`flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] ${theme.accentText}`}
               >
@@ -300,17 +298,17 @@ export default async function SolutionPage({ params }: Params) {
         </div>
       </section>
 
-      {/* Offerings */}
-      <section className="border-y border-line bg-white/75 py-12 sm:py-14 lg:py-16">
-        <div className="shell">
+      {/* Offerings — Obsidian dark glassmorphic showcase */}
+      <section className="surface-obsidian relative overflow-hidden border-y border-white/10 py-14 text-canvas sm:py-16 lg:py-20">
+        <div className="grid-lines-light pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-24 top-12 h-80 w-80 rounded-full bg-brand/20 blur-3xl" aria-hidden="true" />
+        <div className="shell relative">
           <Reveal>
-            <p
-              className={`font-mono text-[11px] font-bold uppercase tracking-[0.18em] ${theme.accentText}`}
-            >
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
               {solution.eyebrow}
             </p>
             <h2
-              className={`mt-2.5 ${theme.headingFont} text-3xl leading-tight text-ink sm:text-4xl`}
+              className={`mt-2.5 ${theme.headingFont} text-3xl leading-tight text-canvas sm:text-4xl`}
             >
               {solution.offeringsTitle}
             </h2>
@@ -318,9 +316,7 @@ export default async function SolutionPage({ params }: Params) {
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {solution.offerings.map((o, i) => (
               <Reveal key={o.title} delay={(i % 3) * 60} className="h-full">
-                <article
-                  className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-all duration-300 ${theme.cardHover} hover:shadow-lift`}
-                >
+                <article className="glass-dark group flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-accent/45 hover:bg-white/[0.09]">
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink">
                     <Image
                       src={o.image}
@@ -330,23 +326,21 @@ export default async function SolutionPage({ params }: Params) {
                       className="img-zoom object-cover"
                     />
                     <div
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"
                       aria-hidden="true"
                     />
                     <span className="absolute left-3.5 top-3.5 rounded-full bg-white/95 px-2.5 py-1 font-mono text-[10.5px] font-bold text-ink shadow-sm backdrop-blur-sm">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span
-                      className={`absolute bottom-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-full ${theme.accentSoft} ${theme.accentText} shadow-sm transition-colors duration-300 group-hover:bg-ink group-hover:text-accent`}
-                    >
+                    <span className="absolute bottom-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand text-white shadow-sm transition-colors duration-300 group-hover:bg-accent group-hover:text-ink">
                       <Check className="h-4 w-4" strokeWidth={3} aria-hidden="true" />
                     </span>
                   </div>
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <h3 className="text-base font-extrabold leading-snug text-ink">
+                    <h3 className="text-base font-extrabold leading-snug text-canvas">
                       {o.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                    <p className="mt-2 text-sm leading-relaxed text-canvas/70">
                       {o.description}
                     </p>
                   </div>
@@ -357,9 +351,10 @@ export default async function SolutionPage({ params }: Params) {
         </div>
       </section>
 
-      {/* Workflow */}
-      <section className="py-12 sm:py-14 lg:py-16">
-        <div className="shell">
+      {/* Workflow — Mineral mist + dot grid */}
+      <section className="surface-mineral relative overflow-hidden py-12 sm:py-14 lg:py-16">
+        <div className="dot-grid pointer-events-none absolute inset-0 opacity-55" aria-hidden="true" />
+        <div className="shell relative">
           <Reveal>
             <p
               className={`font-mono text-[11px] font-bold uppercase tracking-[0.18em] ${theme.accentText}`}
@@ -383,9 +378,7 @@ export default async function SolutionPage({ params }: Params) {
           >
             {solution.workflow.map((w, i) => (
               <Reveal key={w.title} delay={i * 65} className="h-full">
-                <li
-                  className={`relative h-full overflow-hidden rounded-2xl border ${theme.accentBorder} bg-white p-5 shadow-card`}
-                >
+                <li className="glass-light relative h-full overflow-hidden rounded-2xl p-5">
                   <span
                     className={`pointer-events-none absolute right-4 top-2 font-display text-5xl font-extrabold ${theme.accentText} opacity-[0.09]`}
                     aria-hidden="true"
@@ -409,7 +402,7 @@ export default async function SolutionPage({ params }: Params) {
       </section>
 
       {/* Other verticals with mini photo previews */}
-      <section className="border-t border-line bg-white/75 py-12 sm:py-14">
+      <section className="surface-parchment border-t border-ink/[0.08] py-12 sm:py-14">
         <div className="shell">
           <h2 className="text-xl font-extrabold text-ink sm:text-2xl">
             Combine with another vertical
@@ -425,7 +418,7 @@ export default async function SolutionPage({ params }: Params) {
                 <Link
                   key={o.slug}
                   href={`/solutions/${o.slug}`}
-                  className="group flex items-center gap-3.5 rounded-2xl border border-line bg-white p-3.5 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/25 hover:shadow-lift"
+                  className="glass-light group flex items-center gap-3.5 rounded-2xl p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/25 hover:bg-white/90 hover:shadow-lift"
                 >
                   <span className="relative h-14 w-16 shrink-0 overflow-hidden rounded-xl bg-ink">
                     <Image

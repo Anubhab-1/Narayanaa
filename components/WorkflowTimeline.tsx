@@ -76,10 +76,10 @@ export default function WorkflowTimeline({ phases }: { phases: Phase[] }) {
                 onFocus={() => setActive(i)}
                 onClick={() => setActive(i)}
                 aria-current={isActive ? "step" : undefined}
-                className={`group flex h-full w-full flex-col rounded-2xl border p-4 text-left transition-all duration-300 xl:p-5 ${
+                className={`group flex h-full w-full flex-col rounded-2xl border p-4 text-left backdrop-blur-xl transition-all duration-300 xl:p-5 ${
                   isActive
-                    ? "-translate-y-1 border-brand-dark/45 bg-white shadow-lift"
-                    : "border-line bg-white/85 shadow-card hover:-translate-y-0.5 hover:border-ink/20 hover:bg-white"
+                    ? "-translate-y-1 border-brand-dark/45 bg-white/90 shadow-lift"
+                    : "border-white/80 bg-white/60 shadow-card hover:-translate-y-0.5 hover:border-ink/20 hover:bg-white/85"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -122,7 +122,7 @@ export default function WorkflowTimeline({ phases }: { phases: Phase[] }) {
       </ol>
 
       {/* Actionable live checkpoint bar */}
-      <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-line bg-white px-5 py-3.5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="glass-light mt-4 flex flex-col gap-3 rounded-2xl px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm">
           <span className="rounded-full bg-ink px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.14em] text-accent">
             {phases[active]?.step} / 0{phases.length}

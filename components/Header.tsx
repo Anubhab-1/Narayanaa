@@ -128,7 +128,7 @@ export default function Header() {
       <div
         className={`relative border-b border-line backdrop-blur-xl transition-all duration-300 ${
           scrolled
-            ? "bg-canvas/95 shadow-[0_6px_24px_-16px_rgba(24,24,23,0.22)]"
+            ? "bg-canvas/[0.98] shadow-[0_6px_24px_-16px_rgba(24,24,23,0.22)]"
             : "bg-canvas/85 supports-[backdrop-filter]:bg-canvas/75"
         }`}
       >

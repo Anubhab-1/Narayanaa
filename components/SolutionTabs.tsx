@@ -230,10 +230,10 @@ export default function SolutionTabs() {
                         onMouseEnter={() => setHoveredOffering(oi)}
                         onFocus={() => setHoveredOffering(oi)}
                         onClick={() => setHoveredOffering(oi)}
-                        className={`group flex w-full items-center gap-3 rounded-2xl border p-2 text-left transition duration-200 ${
+                        className={`group flex w-full items-center gap-3 rounded-2xl border p-2 text-left backdrop-blur-lg transition duration-200 ${
                           isPreviewed
-                            ? "border-ink bg-white shadow-card"
-                            : "border-[#E2DDD2] bg-white/65 hover:border-ink/30 hover:bg-white"
+                            ? "border-ink/40 bg-white/95 shadow-card"
+                            : "border-white/70 bg-white/55 hover:border-ink/25 hover:bg-white/85"
                         }`}
                       >
                         <span className="relative h-14 w-16 shrink-0 overflow-hidden rounded-xl bg-ink">

@@ -89,7 +89,7 @@ export default function AboutPage() {
       </section>
 
       {/* Narrative + Registered Stamp Card */}
-      <section className="py-12 sm:py-14 lg:py-16">
+      <section className="surface-champagne py-12 sm:py-14 lg:py-16">
         <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-7">
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C5B2B]">
@@ -162,7 +162,7 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal delay={100} className="lg:col-span-5">
-            <div className="rounded-[28px] border border-[#E0D4C2] bg-[#FCF9F3] p-6 shadow-card sm:p-8">
+            <div className="glass-light rounded-[28px] p-6 sm:p-8">
               <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#8C5B2B]">
                 Registered Office
               </p>
@@ -206,20 +206,21 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Mission & Vision Split */}
-      <section className="border-y border-[#E3D8C6] bg-[#F7F1E7] py-12 sm:py-14 lg:py-16">
-        <div className="shell">
+      {/* Mission & Vision Split — Obsidian Dark Band */}
+      <section className="surface-obsidian relative overflow-hidden border-y border-white/10 py-12 text-canvas sm:py-14 lg:py-16">
+        <div className="grid-lines-light pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
+        <div className="shell relative">
           <Reveal>
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C5B2B]">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
               Chapter 02 · Purpose
             </p>
-            <h2 className="mt-2.5 font-fraunces text-3xl font-semibold text-ink sm:text-4xl">
+            <h2 className="mt-2.5 font-fraunces text-3xl font-semibold text-canvas sm:text-4xl">
               Mission and vision
             </h2>
           </Reveal>
           <div className="mt-8 grid gap-5 lg:grid-cols-2">
             <Reveal>
-              <article className="group relative h-full overflow-hidden rounded-[28px] bg-[#1F1A17] p-7 text-canvas transition-transform duration-300 hover:-translate-y-1 sm:p-9">
+              <article className="glass-dark group relative h-full overflow-hidden rounded-[28px] p-7 text-canvas transition-transform duration-300 hover:-translate-y-1 sm:p-9">
                 <span
                   className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-accent via-brand to-accent"
                   aria-hidden="true"
@@ -238,14 +239,14 @@ export default function AboutPage() {
               </article>
             </Reveal>
             <Reveal delay={90}>
-              <article className="group relative h-full overflow-hidden rounded-[28px] border border-[#E0D4C2] bg-white p-7 shadow-card transition-transform duration-300 hover:-translate-y-1 sm:p-9">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#F5ECE0]">
-                  <Compass className="h-5 w-5 text-[#8C5B2B]" aria-hidden="true" />
+              <article className="glass-dark group relative h-full overflow-hidden rounded-[28px] p-7 text-canvas transition-transform duration-300 hover:-translate-y-1 sm:p-9">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand/20">
+                  <Compass className="h-5 w-5 text-accent" aria-hidden="true" />
                 </span>
-                <h3 className="mt-5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#8C5B2B]">
+                <h3 className="mt-5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-accent">
                   Our Vision
                 </h3>
-                <p className="mt-3 font-fraunces text-xl italic leading-snug text-ink sm:text-2xl">
+                <p className="mt-3 font-fraunces text-xl italic leading-snug text-canvas sm:text-2xl">
                   To become a trusted business solutions partner across corporate,
                   educational, industrial and institutional sectors.
                 </p>
@@ -255,8 +256,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Core commitments */}
-      <section className="py-12 sm:py-14 lg:py-16">
+      {/* Core commitments — Warm Parchment + Glass Cards */}
+      <section className="surface-parchment py-12 sm:py-14 lg:py-16">
         <div className="shell">
           <Reveal>
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#8C5B2B]">
@@ -269,7 +270,7 @@ export default function AboutPage() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {commitments.map((c, i) => (
               <Reveal key={c.n} delay={i * 65} className="h-full">
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#E3D8C6] bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[#8C5B2B]/40 hover:shadow-lift">
+                <article className="glass-light group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#8C5B2B]/40 hover:bg-white/90 hover:shadow-lift">
                   <div className="flex items-center justify-between">
                     <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5ECE0] text-[#8C5B2B] transition-colors group-hover:bg-[#8C5B2B] group-hover:text-white">
                       <c.icon className="h-5 w-5" aria-hidden="true" />

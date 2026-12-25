@@ -41,8 +41,8 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      {/* 1. Hero */}
-      <section className="relative overflow-hidden border-b border-line">
+      {/* 1. Hero — Warm sunrise aurora mesh with frosted glass chrome */}
+      <section className="surface-hero relative overflow-hidden border-b border-ink/[0.08]">
         <div
           className="grid-lines-fade pointer-events-none absolute inset-0"
           aria-hidden="true"
@@ -151,8 +151,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Trust & credibility bar */}
-      <section aria-labelledby="trust-heading" className="relative overflow-hidden border-b border-line bg-white/80">
+      {/* 2. Trust & credibility bar — Champagne stone + frosted glass metric cards */}
+      <section
+        aria-labelledby="trust-heading"
+        className="surface-champagne relative overflow-hidden border-b border-ink/[0.08]"
+      >
         <div className="shell pb-5 pt-10 lg:pb-6 lg:pt-12">
           <Reveal>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -186,7 +189,7 @@ export default function HomePage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {metrics.map((m, i) => (
               <Reveal key={m.label} delay={i * 70}>
-                <div className="group relative h-full overflow-hidden rounded-2xl border border-line bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:border-ink/15 hover:shadow-lift">
+                <div className="glass-light group relative h-full overflow-hidden rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:border-brand-dark/30 hover:bg-white/85 hover:shadow-lift">
                   {/* Animated top accent rule */}
                   <span
                     className="absolute left-0 top-0 h-[3px] w-full origin-left scale-x-0 bg-gradient-to-r from-brand via-accent to-brand-dark transition-transform duration-500 ease-out group-hover:scale-x-100"
@@ -207,18 +210,33 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Problem & resolution */}
-      <section className="py-12 sm:py-14 lg:py-16">
-        <div className="shell">
+      {/* 3. Problem & resolution — Obsidian dark glass band */}
+      <section className="surface-obsidian relative overflow-hidden border-y border-white/10 py-14 text-canvas sm:py-16 lg:py-20">
+        <div
+          className="grid-lines-light pointer-events-none absolute inset-0 opacity-45"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-brand/20 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -right-28 bottom-10 h-80 w-80 rounded-full bg-accent/15 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="shell relative">
           <Reveal>
-            <p className="eyebrow">When Business Can&apos;t Wait</p>
-            <h2 className="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.06] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem]">
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
+              When Business Can&apos;t Wait
+            </p>
+            <h2 className="mt-4 max-w-3xl text-3xl font-extrabold leading-[1.06] tracking-[-0.025em] text-canvas sm:text-4xl lg:text-[2.75rem]">
               Eliminate vendor chaos and{" "}
-              <span className="font-serif font-normal italic text-brand-dark">
+              <span className="font-serif font-normal italic text-accent">
                 urgent supply delays
               </span>
             </h2>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-canvas/70">
               Toggle between juggling five separate vendors and consolidating under one
               accountable team.
             </p>
@@ -266,9 +284,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. How we work */}
-      <section className="py-12 sm:py-14 lg:py-16">
-        <div className="shell">
+      {/* 5. How we work — Mineral slate-mist band with subtle dot grid */}
+      <section className="surface-mineral relative overflow-hidden py-14 sm:py-16 lg:py-20">
+        <div
+          className="dot-grid pointer-events-none absolute inset-0 opacity-60"
+          aria-hidden="true"
+        />
+        <div className="shell relative">
           <Reveal>
             <p className="eyebrow">How We Work</p>
             <h2 className="mt-3 max-w-3xl text-3xl font-extrabold leading-[1.06] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem]">
@@ -289,9 +311,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Industries preview */}
-      <section className="border-y border-line bg-white/70 py-12 sm:py-14 lg:py-16">
-        <div className="shell">
+      {/* 6. Industries preview — Soft sage-linen band with frosted glass cards */}
+      <section className="surface-sage relative overflow-hidden border-y border-ink/[0.08] py-14 sm:py-16 lg:py-20">
+        <div className="shell relative">
           <Reveal>
             <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
               <div>
@@ -321,7 +343,7 @@ export default function HomePage() {
                 <Reveal key={ind.slug} delay={(i % 3) * 60} className="h-full">
                   <Link
                     href="/industries"
-                    className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand-dark/30 hover:shadow-lift"
+                    className="glass-light group relative flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-brand-dark/35 hover:bg-white/85 hover:shadow-lift"
                   >
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink">
                       <Image
@@ -379,38 +401,52 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Proof of work preview */}
-      <section className="py-12 sm:py-14 lg:py-16">
-        <div className="shell">
+      {/* 7. Proof of work preview — Dark obsidian museum gallery band */}
+      <section className="surface-obsidian relative overflow-hidden border-y border-white/10 py-14 text-canvas sm:py-16 lg:py-20">
+        <div
+          className="grid-lines-light pointer-events-none absolute inset-0 opacity-35"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -right-24 top-12 h-80 w-80 rounded-full bg-accent/15 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="shell relative">
           <Reveal>
             <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <p className="eyebrow">Proof of Work</p>
-                <h2 className="mt-3 max-w-3xl text-3xl font-extrabold leading-[1.06] tracking-[-0.025em] text-ink sm:text-4xl lg:text-[2.75rem]">
+                <p className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
+                  Proof of Work
+                </p>
+                <h2 className="mt-3 max-w-3xl text-3xl font-extrabold leading-[1.06] tracking-[-0.025em] text-canvas sm:text-4xl lg:text-[2.75rem]">
                   Project showcase, built on{" "}
-                  <span className="font-serif font-normal italic text-brand-dark">
+                  <span className="font-serif font-normal italic text-accent">
                     verified facts
                   </span>
                 </h2>
-                <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
+                <p className="mt-3 max-w-2xl text-base leading-relaxed text-canvas/70">
                   Filter by service line to explore how we scope, execute and deliver across
                   tight corporate and institutional deadlines.
                 </p>
               </div>
-              <Link href="/work" className="btn-secondary shrink-0 self-start lg:self-auto">
+              <Link
+                href="/work"
+                className="btn shrink-0 self-start border border-white/20 bg-white/[0.08] text-canvas backdrop-blur-md hover:border-accent/60 hover:bg-white/[0.14] lg:self-auto"
+              >
                 Open full showcase
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </Reveal>
           <Reveal delay={60} className="mt-8">
-            <WorkFilter cases={caseStudies} />
+            <WorkFilter cases={caseStudies} dark />
           </Reveal>
         </div>
       </section>
 
-      {/* 8. About teaser — Warm diagonal tint with corner-glow commitment cards */}
-      <section className="border-y border-line bg-gradient-to-br from-[#FBF8F3] via-white to-[#F7F1E8] py-12 sm:py-14 lg:py-16">
+      {/* 8. About teaser — Warm parchment aurora with frosted commitment cards */}
+      <section className="surface-parchment relative overflow-hidden border-b border-ink/[0.08] py-14 sm:py-16 lg:py-20">
         <div className="shell grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           <Reveal className="lg:col-span-5">
             <p className="eyebrow">About Narayanaa Enterprise</p>
@@ -481,7 +517,7 @@ export default function HomePage() {
               },
             ].map((c, i) => (
               <Reveal key={c.title} delay={i * 65} className="h-full">
-                <div className="group relative h-full overflow-hidden rounded-2xl border border-line bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand-dark/25 hover:shadow-lift">
+                <div className="glass-light group relative h-full overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-dark/30 hover:bg-white/85 hover:shadow-lift">
                   {/* Soft expanding corner spotlight glow on hover */}
                   <span
                     aria-hidden="true"
@@ -503,8 +539,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. FAQ */}
-      <section className="py-12 sm:py-14 lg:py-16">
+      {/* 9. FAQ — Warm champagne tint with frosted accordion */}
+      <section className="surface-champagne py-14 sm:py-16 lg:py-20">
         <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             <Reveal>

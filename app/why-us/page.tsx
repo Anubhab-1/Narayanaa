@@ -130,8 +130,9 @@ export default function WhyUsPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-14 lg:py-16">
-        <div className="shell">
+      <section className="surface-mineral relative overflow-hidden py-12 sm:py-14 lg:py-16">
+        <div className="dot-grid pointer-events-none absolute inset-0 opacity-55" aria-hidden="true" />
+        <div className="shell relative">
           <Reveal>
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#355460]">
               Six Differentiators
@@ -143,7 +144,7 @@ export default function WhyUsPage() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {differentiators.map((d, i) => (
               <Reveal key={d.title} delay={(i % 3) * 65} className="h-full">
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#DCE2E3] bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[#355460]/40 hover:shadow-lift">
+                <article className="glass-light group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#355460]/40 hover:bg-white/90 hover:shadow-lift">
                   <span
                     className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[#355460]/10 opacity-0 blur-2xl transition-all duration-500 group-hover:scale-150 group-hover:opacity-100"
                     aria-hidden="true"
@@ -162,47 +163,48 @@ export default function WhyUsPage() {
         </div>
       </section>
 
-      {/* Interactive SLA Ledger */}
-      <section className="border-y border-[#DCE2E3] bg-[#F4F7F7] py-12 sm:py-14 lg:py-16">
-        <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-12">
+      {/* Interactive SLA Ledger — Obsidian Dark Band */}
+      <section className="surface-obsidian relative overflow-hidden border-y border-white/10 py-12 text-canvas sm:py-14 lg:py-16">
+        <div className="grid-lines-light pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
+        <div className="shell relative grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             <Reveal>
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#355460]">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
                 Working Commitments
               </p>
-              <h2 className="mt-2.5 font-grotesk text-3xl font-bold leading-tight text-ink">
+              <h2 className="mt-2.5 font-grotesk text-3xl font-bold leading-tight text-canvas">
                 Clear SLAs at every stage
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted">
+              <p className="mt-3 text-sm leading-relaxed text-canvas/70">
                 Exact timelines and specs are confirmed in writing for every quotation and
                 purchase order.
               </p>
               <div className="mt-6 flex flex-wrap gap-2">
-                <span className="chip border-[#CBD5D7]">
-                  <BadgeIndianRupee className="h-3.5 w-3.5 text-[#355460]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.08] px-3 py-1 text-xs font-semibold text-canvas backdrop-blur-md">
+                  <BadgeIndianRupee className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                   {site.gstin}
                 </span>
-                <span className="chip border-[#CBD5D7]">
-                  <HeartHandshake className="h-3.5 w-3.5 text-[#355460]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.08] px-3 py-1 text-xs font-semibold text-canvas backdrop-blur-md">
+                  <HeartHandshake className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                   Named owner
                 </span>
               </div>
             </Reveal>
           </div>
           <Reveal delay={80} className="lg:col-span-8">
-            <dl className="overflow-hidden rounded-2xl border border-[#DCE2E3] bg-white shadow-card">
+            <dl className="glass-dark overflow-hidden rounded-2xl">
               {sla.map((row, ri) => (
                 <div
                   key={row.label}
-                  className="group grid gap-1 border-b border-line border-l-[3px] border-l-transparent px-5 py-4 transition-all last:border-b-0 hover:border-l-brand hover:bg-[#FAFDFD] sm:grid-cols-12 sm:gap-4 sm:px-6"
+                  className="group grid gap-1 border-b border-white/10 border-l-[3px] border-l-transparent px-5 py-4 transition-all last:border-b-0 hover:border-l-accent hover:bg-white/[0.06] sm:grid-cols-12 sm:gap-4 sm:px-6"
                 >
-                  <dt className="flex items-center gap-2.5 font-grotesk text-sm font-bold text-ink sm:col-span-4">
-                    <span className="font-mono text-[10px] text-[#355460]/70">
+                  <dt className="flex items-center gap-2.5 font-grotesk text-sm font-bold text-canvas sm:col-span-4">
+                    <span className="font-mono text-[10px] text-accent">
                       0{ri + 1}
                     </span>
                     {row.label}
                   </dt>
-                  <dd className="text-sm leading-relaxed text-muted sm:col-span-8">
+                  <dd className="text-sm leading-relaxed text-canvas/75 sm:col-span-8">
                     {row.value}
                   </dd>
                 </div>
@@ -212,7 +214,7 @@ export default function WhyUsPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-14 lg:py-16">
+      <section className="surface-champagne py-12 sm:py-14 lg:py-16">
         <div className="shell">
           <Reveal>
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#355460]">
@@ -228,7 +230,7 @@ export default function WhyUsPage() {
         </div>
       </section>
 
-      <section className="border-t border-line bg-white/70 py-12 sm:py-14 lg:py-16">
+      <section className="surface-parchment border-t border-ink/[0.08] py-12 sm:py-14 lg:py-16">
         <div className="shell">
           <Reveal>
             <p className="eyebrow">Common Questions</p>

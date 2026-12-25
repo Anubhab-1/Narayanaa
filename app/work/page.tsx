@@ -68,23 +68,25 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-14 lg:py-16">
-        <div className="shell">
+      <section className="surface-obsidian relative overflow-hidden py-12 text-canvas sm:py-14 lg:py-16">
+        <div className="grid-lines-light pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-24 top-16 h-80 w-80 rounded-full bg-brand/20 blur-3xl" aria-hidden="true" />
+        <div className="shell relative">
           <Reveal>
-            <WorkFilter cases={caseStudies} />
+            <WorkFilter cases={caseStudies} dark />
           </Reveal>
 
           <Reveal delay={80}>
-            <div className="mt-10 grid gap-6 border-y border-ink py-7 lg:grid-cols-12 lg:items-center">
+            <div className="glass-dark mt-10 grid gap-6 rounded-[28px] p-7 lg:grid-cols-12 lg:items-center sm:p-9">
               <div className="lg:col-span-5">
-                <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.18em] text-brand-dark">
+                <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.18em] text-accent">
                   Our Proof Standard
                 </p>
-                <h2 className="mt-2 font-syne text-2xl font-extrabold leading-tight tracking-[-0.02em] text-ink">
+                <h2 className="mt-2 font-syne text-2xl font-extrabold leading-tight tracking-[-0.02em] text-canvas">
                   No invented logos. No invented numbers.
                 </h2>
               </div>
-              <p className="text-sm leading-relaxed text-muted lg:col-span-7">
+              <p className="text-sm leading-relaxed text-canvas/75 lg:col-span-7">
                 Every project card on this page uses our verified brief structure. Client
                 names, logos, photos and measured results are published only after written
                 approval. For references relevant to your sector, contact our team directly.

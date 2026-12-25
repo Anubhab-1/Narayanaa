@@ -228,7 +228,7 @@ export default function RFQForm({ defaultService = "" }: { defaultService?: stri
 
   if (submitted) {
     return (
-      <div className="rounded-[28px] border border-line bg-white p-6 shadow-card sm:p-8 lg:p-10">
+      <div className="glass-light rounded-[28px] p-6 sm:p-8 lg:p-10">
         <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
           <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
         </span>
@@ -321,7 +321,7 @@ export default function RFQForm({ defaultService = "" }: { defaultService?: stri
       noValidate
       onSubmit={onSubmit}
       aria-label="Request for quotation form"
-      className="rounded-[28px] border border-line bg-white p-6 shadow-card sm:p-8 lg:p-10"
+      className="glass-light rounded-[28px] p-6 sm:p-8 lg:p-10"
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>

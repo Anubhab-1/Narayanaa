@@ -9,14 +9,14 @@ export default function FAQ({ items }: { items: Item[] }) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-line overflow-hidden rounded-[24px] border border-line bg-white shadow-card">
+    <div className="divide-y divide-ink/[0.08] overflow-hidden rounded-[24px] border border-white/80 bg-white/70 shadow-[0_14px_40px_-20px_rgba(24,24,23,0.16)] backdrop-blur-xl">
       {items.map((item, i) => {
         const isOpen = open === i;
         return (
           <div
             key={item.q}
             className={`relative border-l-[3px] transition-colors duration-300 ${
-              isOpen ? "border-l-brand bg-[#FFFCFA]" : "border-l-transparent bg-white"
+              isOpen ? "border-l-brand bg-white/85" : "border-l-transparent bg-transparent"
             }`}
           >
             <h3>
